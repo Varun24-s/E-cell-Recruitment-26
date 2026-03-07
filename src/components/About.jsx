@@ -49,8 +49,8 @@ const About = () => {
                         <div className="w-8 h-[1px] bg-gold" />
                         <span className="text-gold font-bold tracking-[0.4em] uppercase text-[10px]">The Verticals</span>
                     </div>
-                    <h3 className="text-5xl md:text-7xl font-black text-white  uppercase leading-none">
-                        About <span className="text-gold font-medium">E-Cell NITB.</span>
+                    <h3 className="text-4xl md:text-7xl font-black text-white uppercase leading-none">
+                        About <span className="text-gold" >E-Cell NITB.</span>
                     </h3>
                 </motion.div>
 
