@@ -12,21 +12,21 @@ const About = () => {
     const videoY = useTransform(scrollYProgress, [0, 1], [0, -80]);
     const missionY = useTransform(scrollYProgress, [0, 1], [0, 40]);
     const whatWeDoY = useTransform(scrollYProgress, [0, 1], [0, -20]);
-    
+
     // Background Parallax - makes the image move slower than the scroll
     const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
 
     return (
-        <section 
-            ref={containerRef} 
-            id="aboutus" 
-            className="relative bg-richBlack py-32 md:py-48 px-6 overflow-hidden"
+        <section
+            ref={containerRef}
+            id="aboutus"
+            className="relative bg-richBlack pt-5 pb-15 md:py-48 px-6 overflow-hidden"
         >
             {/* 1. PARALLAX BACKGROUND IMAGE */}
-            <motion.div 
-                style={{ 
+            <motion.div
+                style={{
                     backgroundImage: `url('./aboutBg.png')`,
-                    y: bgY 
+                    y: bgY
                 }}
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40 pointer-events-none"
             />
@@ -35,7 +35,7 @@ const About = () => {
             {/* These ensure the section 'melts' into the ones above and below */}
             <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-black via-black/80 to-transparent pointer-events-none z-10" />
             <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none z-10" />
-            
+
             <div className="max-w-7xl mx-auto relative z-20">
 
                 {/* Section Header */}
@@ -45,9 +45,12 @@ const About = () => {
                     viewport={{ once: true }}
                     className="mb-10 md:mb-20 text-center"
                 >
-                    <h2 className="text-gold font-bold tracking-[0.5em] uppercase text-[10px] mb-4">#makethingshappen</h2>
-                    <h3 className="text-5xl md:text-7xl font-black text-white tracking-tighter uppercase leading-none">
-                        About <span className="text-gold">E-Cell NITB.</span>
+                    <div className="flex items-center justify-center gap-3 mb-4">
+                        <div className="w-8 h-[1px] bg-gold" />
+                        <span className="text-gold font-bold tracking-[0.4em] uppercase text-[10px]">The Verticals</span>
+                    </div>
+                    <h3 className="text-5xl md:text-7xl font-black text-white  uppercase leading-none">
+                        About <span className="text-gold font-medium">E-Cell NITB.</span>
                     </h3>
                 </motion.div>
 
@@ -88,7 +91,7 @@ const About = () => {
                         <motion.div style={{ y: missionY }}>
                             <span className="text-gold font-bold tracking-[0.4em] uppercase text-[10px] mb-4 block">01 / The Purpose</span>
                             <h4 className="text-3xl md:text-4xl font-black text-white leading-tight mb-3 uppercase tracking-tighter">
-                                OUR <span className="text-gold italic">MISSION.</span>
+                                OUR <span className="text-gold font-medium">MISSION.</span>
                             </h4>
                             <p className="text-white/50 text-base md:text-lg font-light leading-relaxed max-w-lg">
                                 To ignite the <span className="text-white font-medium">entrepreneurial spark</span> within NIT Bhopal. We provide the mentorship, resources, and network required to transform raw ideas into startups.
@@ -99,7 +102,7 @@ const About = () => {
                         <motion.div style={{ y: whatWeDoY }}>
                             <span className="text-gold font-bold tracking-[0.4em] uppercase text-[10px] mb-4 block">02 / The Action</span>
                             <h4 className="text-3xl md:text-4xl font-black text-white leading-tight mb-3 uppercase tracking-tighter">
-                                WHAT WE <span className="text-gold italic">DO.</span>
+                                WHAT WE <span className="text-gold font-medium">DO.</span>
                             </h4>
                             <p className="text-white/50 text-base md:text-lg font-light leading-relaxed max-w-lg">
                                 From hosting Central India's largest E-Summits to conducting hands-on workshops,

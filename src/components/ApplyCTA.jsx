@@ -1,9 +1,29 @@
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { useRef } from 'react';
 
 const ApplyCTA = () => {
+    
+    const containerRef = useRef(null);
+    const { scrollYProgress } = useScroll({
+        target: containerRef,
+        offset: ["start end", "end start"]
+    });
+    const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+
     return (
-        <section className="relative bg-black px-6 py-30 overflow-hidden">
+        <section ref={containerRef} className="relative bg-black px-6 py-30 overflow-hidden">
+
+            <motion.div 
+                style={{ 
+                    backgroundImage: `url('./rolesBg.png')`,
+                    y: bgY 
+                }}
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40 pointer-events-none"
+            />
+
+            <div className="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-black via-black/80 to-transparent pointer-events-none z-10" />
+            <div className="absolute bottom-0 left-0 w-full h-10 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none z-10" />
 
             {/* 1. BACKGROUND AMBIANCE */}
             {/* A massive, blurred gold sun rising from the bottom */}
@@ -23,7 +43,7 @@ const ApplyCTA = () => {
                     </span>
                     <h2 className="text-3xl md:text-6xl font-black text-white uppercase tracking-tighter leading-[0.85]">
                         READY TO
-                        <span className="text-gold italic font-medium"> TRANSCEND?</span>
+                        <span className="text-gold font-medium"> TRANSCEND?</span>
                     </h2>
                 </motion.div>
 

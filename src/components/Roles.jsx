@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence, useTransform, useScroll } from 'framer-motion';
 import { ArrowRight, Zap } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+
 
 const rolesData = [
     {
@@ -42,6 +44,7 @@ const rolesData = [
 ];
 
 const Roles = () => {
+    const navigate = useNavigate();
     const containerRef = useRef(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -103,7 +106,7 @@ const Roles = () => {
                     <span className="text-gold font-bold tracking-[0.4em] uppercase text-[10px]">The Verticals</span>
                 </div>
                 <h2 className="text-4xl md:text-7xl font-black text-white text-center uppercase tracking-tighter">
-                    Join Our <span className="text-gold italic">Team.</span>
+                    Join Our <span className="text-gold font-medium">Team.</span>
                 </h2>
                 <p className="text-white/40 text-sm text-center md:text-base max-w-2xl mx-auto mt-4">
                     E-Cell NIT Bhopal is always on the lookout for passionate individuals to join our dynamic team. Whether you're a creative designer, a tech-savvy developer, or a content writer with a flair for storytelling, there's a place for you here.
@@ -187,6 +190,7 @@ const Roles = () => {
                                 </motion.p>
 
                                 <motion.button
+                                        onClick={() => navigate('/apply')}
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
                                     className="group relative inline-flex items-center justify-center px-10 py-5 bg-gold rounded-full overflow-hidden transition-all shadow-[0_15px_40px_-10px_rgba(154,110,50,0.4)]"

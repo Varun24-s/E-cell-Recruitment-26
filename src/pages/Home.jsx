@@ -13,7 +13,7 @@ function Home() {
       <div id="about"><About /></div>
       <div id="roles"><Roles /></div>
       <RecruitmentRules/>
-      <TeamCarousel/>
+      {/* <TeamCarousel/> */}
       <ApplyCTA/>
     </main>
   )

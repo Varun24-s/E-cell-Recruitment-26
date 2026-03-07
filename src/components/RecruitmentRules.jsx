@@ -37,7 +37,7 @@ const RecruitmentRules = () => {
                             <span className="text-gold font-bold tracking-[0.4em] uppercase text-[10px]">Guidelines</span>
                         </div>
                         <h2 className="md:text-6xl text-4xl font-black text-white tracking-tighter uppercase leading-none">
-                            RECRUITMENT <span className="text-gold italic">RULES.</span>
+                            RECRUITMENT <span className="text-gold ">RULES.</span>
                         </h2>
                         <p className="mt-8 text-white/20 font-mono text-[10px] uppercase tracking-widest leading-loose">
                             Protocol Version 2026.1 <br />

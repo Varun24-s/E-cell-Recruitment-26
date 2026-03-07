@@ -25,10 +25,10 @@ const InfiniteStack = () => {
 
     return (
         <section className="relative py-32 bg-black overflow-hidden flex flex-col items-center">
-            
+
             <div className="max-w-4xl text-center mb-5 relative z-10">
                 <h2 className="text-gold font-bold tracking-[0.5em] uppercase text-[10px] mb-4">#makethingshappen</h2>
-                <h3 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter">
+                <h3 className="text-4xl md:text-7xl font-black text-white uppercase ">
                     TEAM <span className="text-gold">GLIMPSES.</span>
                 </h3>
             </div>
@@ -64,9 +64,8 @@ const InfiniteStack = () => {
 
             {/* 2. THE 3D STACK */}
             <div
-                className="relative w-full max-w-4xl h-[450px] md:h-[550px] flex items-center justify-center"
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}
+                className="relative w-full max-w-4xl h-[350px] md:h-[550px] flex items-center justify-center"
+
             >
                 <AnimatePresence initial={false} mode='popLayout'>
                     {glimpses.map((item, i) => {
@@ -80,29 +79,31 @@ const InfiniteStack = () => {
                             <motion.div
                                 key={item.id}
                                 // Removed layoutId from here to prevent the "stutter" during scroll
-                                initial={{ 
-                                    opacity: 0, 
-                                    scale: 0.6, 
-                                    x: isRight ? "100%" : isLeft ? "-100%" : 0 
+                                initial={{
+                                    opacity: 0,
+                                    scale: 0.6,
+                                    x: isRight ? "100%" : isLeft ? "-100%" : 0
                                 }}
                                 animate={{
                                     opacity: isCenter ? 1 : 0.3,
                                     scale: isCenter ? 1 : 0.75,
                                     x: isCenter ? 0 : isRight ? "70%" : "-70%",
                                     zIndex: isCenter ? 30 : 10,
-                                    filter: isCenter ? "grayscale(0%)" : "grayscale(100%) blur(4px)",
+                                    filter: isCenter ? "grayscale(0%)" : "grayscale(50%) blur(4px)",
                                 }}
-                                exit={{ 
-                                    opacity: 0, 
-                                    scale: 0.6, 
+                                exit={{
+                                    opacity: 0,
+                                    scale: 0.6,
                                     x: isLeft ? "-100%" : "100%",
                                     zIndex: 0
                                 }}
-                                transition={{ 
-                                    duration: 0.8, 
+                                transition={{
+                                    duration: 0.5,
                                     ease: [0.16, 1, 0.3, 1] // Quintic ease-out for prestige feel
                                 }}
-                                className="absolute w-[320px] md:w-[500px] aspect-[4/3] rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl bg-black"
+                                className="absolute w-[280px] md:w-[500px] aspect-[4/3] rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl bg-black"
+                                onMouseEnter={() => setIsPaused(true)}
+                                onMouseLeave={() => setIsPaused(false)}
                             >
                                 <img src={item.src} alt={item.title} className="w-full h-full object-cover" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90" />
@@ -113,7 +114,7 @@ const InfiniteStack = () => {
                                         animate={{ opacity: 1, y: 0 }}
                                         className="absolute bottom-10 left-10 right-10 flex justify-between items-end"
                                     >
-                                        
+
 
                                         <button
                                             onClick={(e) => {
@@ -136,7 +137,7 @@ const InfiniteStack = () => {
             <div className="mt-12 flex flex-col items-center gap-6 relative z-20">
                 <div className="flex gap-3">
                     {glimpses.map((_, i) => (
-                        <div 
+                        <div
                             key={i}
                             className="h-1 bg-white/10 rounded-full overflow-hidden relative"
                             style={{ width: i === index ? 40 : 12, transition: 'width 0.5s ease' }}

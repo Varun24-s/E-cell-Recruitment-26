@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { redirect, useNavigate } from 'react-router-dom';
 import { ArrowRight, Play } from 'lucide-react';
 
 const Hero = () => {
@@ -19,11 +19,11 @@ const Hero = () => {
         style={{ scale: bgScale }}
         className="absolute inset-0 z-0"
       >
-        <img 
+        {/* <img 
           src="/team-photo.jpg" 
           alt="E-Cell Bhopal Team" 
           className="w-full h-full object-cover grayscale opacity-60 md:opacity-50" 
-        />
+        /> */}
         
         {/* Advanced Gradient Overlays for Readability & Premium Look */}
         {/* Side vignette for text clarity */}
@@ -45,14 +45,18 @@ const Hero = () => {
         >
           {/* Accent Label */}
           <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
+            initial={{ opacity: 0.5 }}
+            animate={{ opacity: 1  }}
+            transition={{ delay: 0.1 }}
             className="flex items-center gap-3 mb-6"
           >
-            <div className="h-[1px] w-12 bg-gold" />
+            <motion.div 
+              initial={{ width: 0 }}
+              animate={{ width: "5%" }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+            className="h-[1px] bg-gold " />
             <span className="text-gold tracking-[0.3em] uppercase text-xs md:text-sm font-bold">
-              NIT Bhopal
+              #makethingshappen
             </span>
           </motion.div>
 
@@ -77,10 +81,14 @@ const Hero = () => {
               <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" />
             </button>
 
-            <button className="w-full sm:w-auto flex items-center justify-center gap-4 px-10 py-5 rounded-full border border-white/20 hover:bg-white/10 backdrop-blur-md transition-all text-sm font-bold">
+            <a 
+            href="https://www.youtube.com/watch?v=tVyQgmW8obs"
+            target="_blank"
+            rel="noreferrer"
+            className="w-full sm:w-auto flex items-center justify-center gap-4 px-10 py-5 rounded-full border border-white/20 hover:bg-white/10 backdrop-blur-md transition-all text-sm font-bold">
               <Play size={16} className="fill-white" />
-              WATCH SHOWREEL
-            </button>
+              WATCH AFTERMOVIE
+            </a>
           </div>
         </motion.div>
       </div>

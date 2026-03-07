@@ -62,10 +62,10 @@ const Navbar = () => {
 
             <Link 
               to="/apply" 
-              className="group relative px-7 py-3 overflow-hidden rounded-full bg-gold text-black font-black text-xs uppercase hover:scale-105 transition-all active:scale-95"
+              className="group relative px-7 py-3 overflow-hidden rounded-full bg-gold text-black font-black text-xs uppercase hover:scale-105 border-2 border-gold hover:text-white transition-all active:scale-95"
             >
               <span className="relative z-10">Apply Now</span>
-              <div className="absolute inset-0 bg-white/40 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-expo" />
+              <div className="absolute inset-0 bg-black translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-expo" />
             </Link>
           </div>
 

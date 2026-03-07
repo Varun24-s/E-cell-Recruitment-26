@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Apply from './pages/Apply';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   const location = useLocation();
@@ -14,6 +15,7 @@ function App() {
       
       {/* Scroll to top on route change */}
       <AnimatePresence mode="wait">
+        <ScrollToTop/>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Home />} />
           <Route path="/apply" element={<Apply />} />
