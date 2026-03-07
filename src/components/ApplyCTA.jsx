@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 
 const ApplyCTA = () => {
     
@@ -71,8 +72,8 @@ const ApplyCTA = () => {
                     {/* This creates a soft halo that pulses slightly on hover */}
                     <div className="absolute inset-[-20px] bg-gold/20 blur-[40px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
-                    <a
-                        href="/apply"
+                    <Link
+                        to="/apply"
                         className="relative inline-flex items-center justify-center p-[2px] rounded-full overflow-hidden transition-all duration-500"
                     >
                         {/* 2. THE LIQUID BORDER */}
@@ -102,7 +103,7 @@ const ApplyCTA = () => {
                             {/* Subtle Inner Shimmer */}
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gold/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
                         </div>
-                    </a>
+                    </Link>
 
                     {/* 5. SUBTLE CAPTION */}
                     <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-full text-center">
