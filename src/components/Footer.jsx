@@ -34,10 +34,10 @@ const Footer = () => {
             {/* Social Matrix */}
             <div className="flex gap-4">
               {[
-                { icon: <Linkedin size={18} />, href: "#" },
-                { icon: <Instagram size={18} />, href: "#" },
-                { icon: <Facebook size={18} />, href: "#" },
-                { icon: <span className="font-black text-xs">X</span>, href: "#" }
+                { icon: <Linkedin size={18} />, href: "https://www.linkedin.com/company/ecell-manit" },
+                { icon: <Instagram size={18} />, href: "https://www.instagram.com/ecell_nitb/" },
+                { icon: <Facebook size={18} />, href: "https://www.facebook.com/ecellnitbhopal/" },
+                { icon: <span className="font-black text-sm">X</span>, href: "https://x.com/ecell_nitb" }
               ].map((social, i) => (
                 <a 
                   key={i} 
