@@ -40,7 +40,7 @@ const Loader = () => {
                         initial={{ y: 30 }}
                         animate={{ y: 0 }}
                         transition={{ delay: 0.2, duration: 0.8, ease: "circOut" }}
-                        className="text-gold font-black text-4xl uppercase tracking-wider mb-1"
+                        className="text-gold font-black md:text-4xl text-2xl uppercase tracking-wider mb-1"
                     >
                         Entrepreneurship <br /> <span className="text-white text-center">Cell</span>
                     </motion.span>
@@ -56,7 +56,7 @@ const Loader = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.5, duration: 1 }}
-                        className="text-gold font-bold text-lg uppercase tracking-[0.4em] mt-2"
+                        className="text-gold font-bold md:text-lg text-md uppercase tracking-[0.4em] mt-2"
                     >
                         NIT Bhopal
                     </motion.span>
