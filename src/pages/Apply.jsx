@@ -13,7 +13,7 @@ const WHATSAPP_LINKS = {
     'Web Developer': 'https://chat.whatsapp.com/example6',
 };
 
-const ApplyPage = () => {
+const Apply = () => {
     const [step, setStep] = useState(1);
     const [loading, setLoading] = useState(false);
     const [submitted, setSubmitted] = useState(false);
@@ -287,4 +287,4 @@ const RoleCard = ({ title, selected, onClick, disabled }) => (
     </div>
 );
 
-export default ApplyPage;
+export default Apply;
